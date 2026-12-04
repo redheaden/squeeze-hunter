@@ -1,0 +1,15 @@
+services:
+  scanner:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+  dashboard:
+    image: python:3.12-slim
+    command: ["python", "-m", "http.server", "8080", "--directory", "/data/web"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/data:ro
+    restart: unless-stopped
